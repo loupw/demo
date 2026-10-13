@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive table — D3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="page">
+      <h1>Interactive table — D3</h1>
+      <p>Built with <a href="https://github.com/d3/d3">D3 v7</a> data-joins. Click a header
+         to sort; type in a box to filter. &nbsp;·&nbsp;
+         <a href="index.html">← back</a> &nbsp;·&nbsp; <a href="table-vanilla.html">Pure JS version →</a></p>
+    </header>
+
+    <section class="chart-card">
+      <h2>Rating distribution</h2>
+      <p class="chart-sub">Row count per <code>rating</code> value — updates with the filters below.</p>
+      <svg id="chart"></svg>
+    </section>
+
+    <div class="table-wrap">
+      <table id="grid">
+        <thead>
+          <tr id="header-row"></tr>
+          <tr class="filter-row" id="filter-row"></tr>
+        </thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <script>
+    // --- filter matching: numeric cols support =, >, <, >=, <=, and ranges (a-b);
+    //     text cols use case-insensitive substring ---
+    function matchFilter(value, filter, isNumeric) {
+      if (!filter) return true;
+      if (isNumeric) {
+        const num = Number(value);
+        let m;
+        if ((m = filter.match(/^(>=|<=|>|<|=)?\s*(-?\d+(?:\.\d+)?)$/))) {
+          const t = Number(m[2]);
+          switch (m[1]) {
+            case ">":  return num > t;
+            case "<":  return num < t;
+            case ">=": return num >= t;
+            case "<=": return num <= t;
+            default:   return num === t;   // "=" or bare number → exact
+          }
+        }
+        if ((m = filter.match(/^(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)$/))) {
+          return num >= Number(m[1]) && num <= Number(m[2]);
+        }
+        return false; // unrecognized numeric expression matches nothing
+      }
+      return String(value).toLowerCase().includes(filter);
+    }
+
+    let columns = [];
+    let numericCols = {};
+    let data = [];
+    const filters = {};
+    let sortCol = null, sortDir = 1; // 1 asc, -1 desc
+
+    const headerRow = d3.select("#header-row");
+    const filterRow = d3.select("#filter-row");
+    const body = d3.select("#body");
+    const meta = d3.select("#meta");
+
+    // --- bar chart setup (rating distribution) ---
+    const RATING_COL = "rating";
+    const chartMargin = { top: 10, right: 16, bottom: 34, left: 40 };
+    const chartWidth = 560, chartHeight = 220;
+    const innerW = chartWidth - chartMargin.left - chartMargin.right;
+    const innerH = chartHeight - chartMargin.top - chartMargin.bottom;
+
+    const svg = d3.select("#chart")
+      .attr("viewBox", `0 0 ${chartWidth} ${chartHeight}`)
+      .attr("preserveAspectRatio", "xMinYMin meet");
+    const chartG = svg.append("g")
+      .attr("transform", `translate(${chartMargin.left},${chartMargin.top})`);
+    const xAxisG = chartG.append("g").attr("class", "axis x-axis").attr("transform", `translate(0,${innerH})`);
+    const yAxisG = chartG.append("g").attr("class", "axis y-axis");
+    const barsG = chartG.append("g").attr("class", "bars");
+    let ratingDomain = [];
+
+    function drawChart(rows) {
+      // count rows per rating value across the fixed domain
+      const counts = d3.rollup(rows, v => v.length, d => d[RATING_COL]);
+      const data = ratingDomain.map(r => ({ rating: r, count: counts.get(r) || 0 }));
+
+      const x = d3.scaleBand().domain(ratingDomain).range([0, innerW]).padding(0.2);
+      const y = d3.scaleLinear().domain([0, d3.max(data, d => d.count) || 1]).nice().range([innerH, 0]);
+
+      xAxisG.call(d3.axisBottom(x));
+      yAxisG.call(d3.axisLeft(y).ticks(5).tickFormat(d3.format("d")));
+
+      barsG.selectAll("rect")
+        .data(data, d => d.rating)
+        .join("rect")
+        .attr("fill", "#2563eb")
+        .attr("x", d => x(d.rating))
+        .attr("width", x.bandwidth())
+        .transition().duration(250)
+        .attr("y", d => y(d.count))
+        .attr("height", d => innerH - y(d.count));
+
+      barsG.selectAll("text.bar-label")
+        .data(data, d => d.rating)
+        .join("text")
+        .attr("class", "bar-label")
+        .attr("text-anchor", "middle")
+        .attr("x", d => x(d.rating) + x.bandwidth() / 2)
+        .attr("y", d => y(d.count) - 4)
+        .text(d => d.count || "");
+    }
+
+    d3.csv("data.csv").then(rows => {
+      columns = rows.columns;
+      data = rows;
+      columns.forEach(c => {
+        numericCols[c] = data.every(d => d[c] !== "" && !isNaN(Number(d[c])));
+      });
+      // fixed x-axis domain: all rating values present, numerically sorted
+      ratingDomain = Array.from(new Set(data.map(d => d[RATING_COL])))
+        .sort((a, b) => Number(a) - Number(b));
+      buildHead();
+      render();
+    }).catch(err => meta.text("Failed to load data.csv: " + err));
+
+    function buildHead() {
+      // header cells (sortable)
+      headerRow.selectAll("th")
+        .data(columns)
+        .join("th")
+        .attr("class", "sortable")
+        .html(c => c + '<span class="arrow"></span>')
+        .on("click", (event, col) => {
+          if (sortCol === col) sortDir = -sortDir;
+          else { sortCol = col; sortDir = 1; }
+          render();
+        });
+
+      // filter inputs
+      filterRow.selectAll("th")
+        .data(columns)
+        .join("th")
+        .append("input")
+        .attr("type", "text")
+        .attr("placeholder", c => numericCols[c] ? "e.g. 4, >5, 3-7" : "filter…")
+        .on("input", (event, col) => {
+          filters[col] = event.target.value.trim().toLowerCase();
+          render();
+        });
+    }
+
+    function render() {
+      // filter (AND across columns, case-insensitive substring)
+      let rows = data.filter(d =>
+        columns.every(c => matchFilter(d[c], filters[c], numericCols[c]))
+      );
+
+      // sort
+      if (sortCol) {
+        const num = numericCols[sortCol];
+        rows = rows.slice().sort((a, b) => {
+          if (num) return (Number(a[sortCol]) - Number(b[sortCol])) * sortDir;
+          return d3.ascending(a[sortCol], b[sortCol]) * sortDir;
+        });
+      }
+
+      // header arrow indicators
+      headerRow.selectAll("th")
+        .classed("sort-asc", c => c === sortCol && sortDir === 1)
+        .classed("sort-desc", c => c === sortCol && sortDir === -1);
+
+      // body rows + cells via nested data-join
+      const tr = body.selectAll("tr").data(rows).join("tr");
+      tr.selectAll("td")
+        .data(d => columns.map(c => d[c]))
+        .join("td")
+        .text(v => v);
+
+      meta.text(`Showing ${rows.length} of ${data.length} rows · ${columns.length} columns`);
+
+      // bar chart reflects the currently filtered rows
+      drawChart(rows);
+    }
+  </script>
+</body>
+</html>

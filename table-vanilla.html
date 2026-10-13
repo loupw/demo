@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive table — Pure HTML/JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page">
+      <h1>Interactive table — Pure HTML/JS</h1>
+      <p>No libraries. Click a header to sort; type in a box to filter. &nbsp;·&nbsp;
+         <a href="index.html">← back</a> &nbsp;·&nbsp; <a href="table-d3.html">D3 version →</a></p>
+    </header>
+
+    <div class="table-wrap">
+      <table id="grid">
+        <thead>
+          <tr id="header-row"></tr>
+          <tr class="filter-row" id="filter-row"></tr>
+        </thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <script>
+    // --- minimal CSV parser (handles quoted fields with commas/quotes) ---
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += c;
+        } else if (c === '"') {
+          inQuotes = true;
+        } else if (c === ',') {
+          row.push(field); field = "";
+        } else if (c === '\n') {
+          row.push(field); rows.push(row); row = []; field = "";
+        } else if (c === '\r') {
+          // ignore; \n handles the line break
+        } else field += c;
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    // --- filter matching: numeric cols support =, >, <, >=, <=, and ranges (a-b);
+    //     text cols use case-insensitive substring ---
+    function matchFilter(value, filter, isNumeric) {
+      if (!filter) return true;
+      if (isNumeric) {
+        const num = Number(value);
+        let m;
+        if ((m = filter.match(/^(>=|<=|>|<|=)?\s*(-?\d+(?:\.\d+)?)$/))) {
+          const t = Number(m[2]);
+          switch (m[1]) {
+            case ">":  return num > t;
+            case "<":  return num < t;
+            case ">=": return num >= t;
+            case "<=": return num <= t;
+            default:   return num === t;   // "=" or bare number → exact
+          }
+        }
+        if ((m = filter.match(/^(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)$/))) {
+          return num >= Number(m[1]) && num <= Number(m[2]);
+        }
+        return false; // unrecognized numeric expression matches nothing
+      }
+      return String(value).toLowerCase().includes(filter);
+    }
+
+    let columns = [];        // header names
+    let numericCols = {};    // colName -> bool
+    let data = [];           // array of objects
+    const filters = {};      // colName -> lowercased filter string
+    let sortCol = null, sortDir = 1; // 1 asc, -1 desc
+
+    const headerRow = document.getElementById("header-row");
+    const filterRow = document.getElementById("filter-row");
+    const body = document.getElementById("body");
+    const meta = document.getElementById("meta");
+
+    fetch("data.csv")
+      .then(r => r.text())
+      .then(text => {
+        const rows = parseCSV(text.trim());
+        columns = rows[0];
+        data = rows.slice(1).map(r => {
+          const obj = {};
+          columns.forEach((c, i) => obj[c] = r[i]);
+          return obj;
+        });
+        // detect numeric columns: every value parses as a number
+        columns.forEach(c => {
+          numericCols[c] = data.every(d => d[c] !== "" && !isNaN(Number(d[c])));
+        });
+        buildHead();
+        render();
+      })
+      .catch(err => { meta.textContent = "Failed to load data.csv: " + err; });
+
+    function buildHead() {
+      columns.forEach(col => {
+        const th = document.createElement("th");
+        th.className = "sortable";
+        th.innerHTML = col + '<span class="arrow"></span>';
+        th.addEventListener("click", () => {
+          if (sortCol === col) sortDir = -sortDir;
+          else { sortCol = col; sortDir = 1; }
+          render();
+        });
+        headerRow.appendChild(th);
+
+        const fth = document.createElement("th");
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = numericCols[col] ? "e.g. 4, >5, 3-7" : "filter…";
+        input.addEventListener("input", e => {
+          filters[col] = e.target.value.trim().toLowerCase();
+          render();
+        });
+        fth.appendChild(input);
+        filterRow.appendChild(fth);
+      });
+    }
+
+    function render() {
+      // filter (AND across columns, case-insensitive substring)
+      let rows = data.filter(d =>
+        columns.every(c => matchFilter(d[c], filters[c], numericCols[c]))
+      );
+
+      // sort
+      if (sortCol) {
+        const num = numericCols[sortCol];
+        rows = rows.slice().sort((a, b) => {
+          let av = a[sortCol], bv = b[sortCol];
+          if (num) { av = Number(av); bv = Number(bv); return (av - bv) * sortDir; }
+          return av.localeCompare(bv) * sortDir;
+        });
+      }
+
+      // header arrow indicators
+      headerRow.querySelectorAll("th").forEach((th, i) => {
+        th.classList.remove("sort-asc", "sort-desc");
+        if (columns[i] === sortCol) th.classList.add(sortDir === 1 ? "sort-asc" : "sort-desc");
+      });
+
+      // body
+      body.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      rows.forEach(d => {
+        const tr = document.createElement("tr");
+        columns.forEach(c => {
+          const td = document.createElement("td");
+          td.textContent = d[c];
+          tr.appendChild(td);
+        });
+        frag.appendChild(tr);
+      });
+      body.appendChild(frag);
+
+      meta.textContent = `Showing ${rows.length} of ${data.length} rows · ${columns.length} columns`;
+    }
+  </script>
+</body>
+</html>
