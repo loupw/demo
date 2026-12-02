@@ -3,8 +3,8 @@ description: >-
   A volunteer-driven transcription of historical census sheets into an open,
   machine-readable dataset. (Placeholder description.)
 # For a project site at https://<user>.github.io/<repo>/ set baseurl: "/<repo>"
-baseurl: ""
-url: ""
+baseurl: "/demo"
+url: "https://loupw.github.io"
 
 exclude:
   - del
