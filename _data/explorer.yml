@@ -27,10 +27,6 @@ charts:
   - type: count
     column: department
     title: Rows by department
-  - type: count
-    column: rating
-    title: Rating distribution
-    order: value
   - type: grouped
     column: status
     by: region
