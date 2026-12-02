@@ -23,6 +23,7 @@
     </main>
 
     <footer class="meta site-footer">
+      {%- if page.sponsors_footer %}{% include sponsors.html %}{% endif %}
       © {{ site.time | date: '%Y' }} {{ site.title }} · Data released under CC BY 4.0 (placeholder)
     </footer>
   </div>

@@ -7,9 +7,10 @@ sections:
   - about.md
   - datasets.html
   - conferences.html
-  - sponsors.html
   - cite.md
   - contact.md
+# Show the sponsor logos in the footer (only pages with this flag).
+sponsors_footer: true
 ---
 {% for s in page.sections %}
 {%- assign id = s | split: '.' | first -%}
