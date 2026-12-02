@@ -1,0 +1,7 @@
+<h2>Conferences</h2>
+{%- assign items = site.data.conferences | sort: 'year' | reverse %}
+<ul class="conf-list">
+{%- for c in items %}
+  <li>{{ c.authors }}. “{{ c.title }}.” {{ c.kind | default: 'Paper' }} presented at {{ c.conference }}, {{ c.location }}, {{ c.date }}.{% if c.link %} <a href="{{ c.link }}">{{ c.link }}</a>.{% endif %}</li>
+{%- endfor %}
+</ul>

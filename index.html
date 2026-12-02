@@ -4,11 +4,12 @@ layout: default
 # Reorder or remove a section by editing this list. The part before the
 # extension becomes the anchor id (e.g. about.md → #about).
 sections:
-  - intro.md
   - about.md
   - datasets.html
-  - publications.html
+  - conferences.html
+  - sponsors.html
   - cite.md
+  - contact.md
 ---
 {% for s in page.sections %}
 {%- assign id = s | split: '.' | first -%}

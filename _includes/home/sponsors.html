@@ -1,0 +1,6 @@
+<h2>Sponsors</h2>
+<div class="sponsors">
+{%- for s in site.data.sponsors %}
+  {% if s.link %}<a href="{{ s.link }}">{% endif %}<img src="{{ s.logo | relative_url }}" alt="{{ s.name }}" title="{{ s.name }}">{% if s.link %}</a>{% endif %}
+{%- endfor %}
+</div>

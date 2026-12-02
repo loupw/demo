@@ -1,0 +1,4 @@
+# One entry per sponsor. logo: path from the site root; link is optional.
+- name: Sponsor name (placeholder)
+  logo: /assets/img/logo-placeholder.svg
+  link: https://example.org

@@ -182,3 +182,5 @@ tr.filter-row .range input { min-width: 56px; }
 .chart-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 0 16px; }
 
 .map-frame { width: 100%; height: 70vh; border: 1px solid var(--border); border-radius: 8px; }
+.sponsors { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.sponsors img { max-height: 80px; display: block; }

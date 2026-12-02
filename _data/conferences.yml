@@ -1,0 +1,33 @@
+# One entry per conference presentation. Rendered in Chicago Manual of Style
+# (18th ed.) bibliography format:
+#   Authors. "Title." Kind presented at Conference, Location, Date. URL.
+# authors: write as Chicago wants them (first author inverted):
+#   "Last, First"  |  "Last, First, and First Last"  |  "Last, First, First Last, and First Last"
+# kind: Paper | Poster | Keynote | ...   (default: Paper)
+# year: used only for sorting (newest first). link is optional.
+- authors: "Researcher, Anna, and Boris Historian"
+  title: "Transcribing the Census: A Crowdsourcing Workflow"
+  kind: Paper
+  conference: "Digital Humanities Conference 2026"
+  location: "Kyiv, Ukraine"
+  date: "June 10–12, 2026"
+  year: 2026
+  link: https://example.org/dh2026
+
+- authors: "Historian, Boris"
+  title: "Migration Patterns in Census Returns: First Results"
+  kind: Paper
+  conference: "Annual Meeting of the Social Science History Association"
+  location: "Chicago, IL"
+  date: "November 20–23, 2025"
+  year: 2025
+  link: https://example.org/ssha2025
+
+- authors: "Developer, Clara, Anna Researcher, and Boris Historian"
+  title: "From Handwriting to Tables"
+  kind: Poster
+  conference: "Workshop on Historical Demography"
+  location: "Lviv, Ukraine"
+  date: "May 3, 2024"
+  year: 2024
+  link:
