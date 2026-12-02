@@ -1,0 +1,19 @@
+# Add one entry per paper / talk / poster. Sorted by year (newest first) on the page.
+# type: paper | talk | poster | other ; link is optional.
+- title: "Transcribing the census: a crowdsourcing workflow (placeholder)"
+  venue: Journal of Historical Data (placeholder)
+  year: 2026
+  type: paper
+  link: https://example.org/paper
+
+- title: "Migration patterns in census returns: first results (placeholder)"
+  venue: Digital Humanities Conference (placeholder)
+  year: 2025
+  type: talk
+  link:
+
+- title: "From handwriting to tables (placeholder)"
+  venue: Workshop on Historical Demography (placeholder)
+  year: 2024
+  type: poster
+  link:

@@ -1,0 +1,13 @@
+title: Census Transcription Project
+description: >-
+  A volunteer-driven transcription of historical census sheets into an open,
+  machine-readable dataset. (Placeholder description.)
+# For a project site at https://<user>.github.io/<repo>/ set baseurl: "/<repo>"
+baseurl: ""
+url: ""
+
+exclude:
+  - del
+  - README.md
+  - Gemfile
+  - Gemfile.lock

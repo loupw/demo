@@ -1,0 +1,51 @@
+id,name,department,age,score,project_title,status,priority,city,country,quantity,description,rating,category,region,tickets,team_lead,notes,revenue,year
+1,Liam Novak,Engineering,39,31,Quartz Pipeline,In Progress,1,San Jose,Ireland,217,needs review,1,Backend,North America,59,Ada Lovelace,waiting on vendor,28824,2026
+2,Emma Ruiz,Finance,36,57,Falcon Rollout,Open,2,Osaka,Canada,143,high impact,4,Analytics,EMEA,23,Dennis Ritchie,follow up soon,377417,2023
+3,Ethan Cole,Sales Ops,24,93,Harbor Sync,On Hold,1,Osaka,Germany,283,tech debt,10,Analytics,North America,180,Grace Hopper,follow up soon,694384,2021
+4,Olivia Park,Data Science,36,12,Orbit Launch,Blocked,4,Dublin,United States,190,customer facing,4,Growth,APAC,179,Linus Torvalds,needs more data,75870,2020
+5,Mia Torres,Customer Support,32,59,Orbit Launch,Blocked,5,Lisbon,Japan,167,needs review,4,Backend,APAC,102,Katherine Johnson,follow up soon,222231,2023
+6,Emma Ruiz,People Ops,47,82,Harbor Sync,In Progress,3,Toronto,United States,382,tech debt,10,Infra,LATAM,92,Alan Turing,pending budget,535277,2025
+7,Liam Novak,Engineering,29,19,Pixel Redesign,Done,5,San Jose,Portugal,196,nice to have,9,Analytics,EMEA,174,Linus Torvalds,follow up soon,715825,2026
+8,Olivia Park,Marketing,29,37,Orbit Launch,In Progress,4,Berlin,Japan,449,tech debt,9,Frontend,EMEA,222,Linus Torvalds,scope unclear,883554,2026
+9,Ethan Cole,Customer Support,31,47,Pixel Redesign,On Hold,5,Berlin,Ireland,166,nice to have,1,Backend,APAC,224,Katherine Johnson,pending budget,61738,2021
+10,Ethan Cole,Data Science,27,93,Harbor Sync,Open,5,Toronto,United States,338,nice to have,9,Frontend,APAC,135,Ada Lovelace,ready to ship,223086,2026
+11,Emma Ruiz,Sales Ops,47,85,Zephyr Revamp,Done,5,Oslo,Germany,127,quick win,2,Analytics,EMEA,150,Ada Lovelace,pending budget,618024,2021
+12,Ava Chen,Data Science,25,29,Nova Dashboard,Open,3,San Jose,Ireland,122,tech debt,8,Frontend,North America,185,Ada Lovelace,waiting on vendor,496631,2021
+13,Lucas Wang,Finance,34,12,Nova Dashboard,Done,3,Osaka,Portugal,240,needs review,2,Backend,LATAM,186,Katherine Johnson,follow up soon,261735,2021
+14,Emma Ruiz,People Ops,30,54,Pixel Redesign,Blocked,4,Lisbon,Norway,473,awaiting feedback,8,Research,EMEA,12,Linus Torvalds,waiting on vendor,877638,2018
+15,Liam Novak,Customer Support,32,52,Harbor Sync,Done,2,Osaka,Germany,85,internal tool,1,Infra,APAC,237,Dennis Ritchie,scope unclear,444555,2026
+16,Lucas Wang,Product Design,34,37,Quartz Pipeline,Open,5,Berlin,Japan,161,needs review,1,Research,LATAM,128,Ada Lovelace,pending budget,60642,2026
+17,Liam Novak,Product Design,26,76,Nova Dashboard,In Progress,4,San Jose,Ireland,127,needs review,10,Backend,LATAM,168,Ada Lovelace,waiting on vendor,549177,2023
+18,Olivia Park,Customer Support,42,30,Falcon Rollout,Done,2,Austin,Portugal,162,awaiting feedback,1,Infra,EMEA,18,Ada Lovelace,pending budget,531458,2022
+19,Noah Khan,Marketing,26,31,Zephyr Revamp,Blocked,2,Oslo,Norway,279,tech debt,10,Growth,EMEA,170,Ada Lovelace,scope unclear,978017,2019
+20,Noah Khan,Sales Ops,29,13,Pixel Redesign,Blocked,3,Lisbon,Japan,176,quick win,5,Research,LATAM,64,Grace Hopper,follow up soon,666095,2024
+21,Olivia Park,Engineering,22,42,Pixel Redesign,Blocked,2,Oslo,Ireland,362,internal tool,9,Backend,EMEA,19,Linus Torvalds,pending budget,573092,2018
+22,Mason Lee,Product Design,49,16,Atlas Migration,Blocked,3,Berlin,Canada,108,quick win,2,Analytics,LATAM,249,Ada Lovelace,needs more data,163060,2021
+23,Noah Khan,Product Design,48,3,Pixel Redesign,Blocked,4,Lisbon,Canada,82,awaiting feedback,7,Backend,LATAM,56,Alan Turing,ready to ship,367643,2022
+24,Emma Ruiz,Customer Support,23,84,Quartz Pipeline,Done,3,Austin,Norway,36,tech debt,6,Growth,LATAM,173,Ada Lovelace,scope unclear,985861,2018
+25,Liam Novak,Sales Ops,33,74,Falcon Rollout,Open,1,Osaka,Canada,374,customer facing,7,Research,EMEA,98,Ada Lovelace,pending budget,268095,2018
+26,Sophia Diaz,Engineering,55,68,Quartz Pipeline,Blocked,4,San Jose,Japan,472,customer facing,10,Analytics,EMEA,184,Katherine Johnson,waiting on vendor,325308,2024
+27,Mason Lee,Finance,40,70,Pixel Redesign,In Progress,4,Osaka,Japan,384,high impact,10,Research,APAC,103,Ada Lovelace,follow up soon,319635,2022
+28,Emma Ruiz,Finance,59,77,Zephyr Revamp,Done,4,Oslo,Japan,110,nice to have,3,Growth,EMEA,72,Ada Lovelace,needs more data,664686,2023
+29,Liam Novak,Customer Support,41,28,Quartz Pipeline,In Progress,1,Berlin,United States,244,awaiting feedback,8,Infra,North America,183,Linus Torvalds,ready to ship,519392,2024
+30,Emma Ruiz,Product Design,22,96,Nova Dashboard,Done,2,Toronto,Norway,491,nice to have,1,Research,North America,234,Grace Hopper,ready to ship,140816,2025
+31,Mia Torres,Marketing,50,78,Orbit Launch,On Hold,4,Toronto,Japan,442,nice to have,8,Analytics,North America,215,Linus Torvalds,scope unclear,804013,2026
+32,Lucas Wang,Customer Support,39,56,Nova Dashboard,Blocked,2,Austin,Canada,164,awaiting feedback,3,Frontend,North America,98,Linus Torvalds,pending budget,741734,2021
+33,Liam Novak,Finance,48,42,Harbor Sync,Done,1,Lisbon,Norway,216,internal tool,10,Growth,EMEA,219,Ada Lovelace,ready to ship,501149,2018
+34,Mason Lee,Sales Ops,46,53,Quartz Pipeline,Done,2,Austin,Portugal,249,needs review,7,Analytics,LATAM,185,Alan Turing,ready to ship,965209,2020
+35,Ethan Cole,Engineering,47,75,Atlas Migration,Open,4,Toronto,Norway,237,high impact,1,Analytics,LATAM,83,Alan Turing,ready to ship,343722,2023
+36,Sophia Diaz,Sales Ops,48,32,Nova Dashboard,Done,1,Berlin,Canada,115,awaiting feedback,1,Backend,North America,51,Grace Hopper,waiting on vendor,160784,2021
+37,Noah Khan,People Ops,29,72,Quartz Pipeline,Done,3,Dublin,United States,311,awaiting feedback,3,Analytics,EMEA,148,Grace Hopper,scope unclear,604766,2024
+38,Sophia Diaz,Customer Support,26,75,Quartz Pipeline,Open,3,San Jose,Norway,290,needs review,6,Research,LATAM,169,Katherine Johnson,follow up soon,531538,2023
+39,Ava Chen,Finance,53,13,Orbit Launch,Blocked,4,Toronto,Portugal,91,tech debt,10,Research,LATAM,119,Dennis Ritchie,needs more data,622254,2022
+40,Mason Lee,Customer Support,27,35,Harbor Sync,In Progress,4,Osaka,Canada,15,nice to have,6,Frontend,LATAM,54,Katherine Johnson,scope unclear,357871,2022
+41,Ethan Cole,Sales Ops,57,1,Quartz Pipeline,Open,2,Osaka,Portugal,285,quick win,8,Growth,LATAM,114,Grace Hopper,follow up soon,309528,2021
+42,Sophia Diaz,Customer Support,41,84,Zephyr Revamp,Done,5,Dublin,Portugal,382,customer facing,6,Growth,LATAM,69,Katherine Johnson,scope unclear,242736,2019
+43,Emma Ruiz,Marketing,29,95,Pixel Redesign,In Progress,2,Oslo,Canada,371,tech debt,2,Frontend,APAC,58,Katherine Johnson,pending budget,317950,2018
+44,Mia Torres,Product Design,39,5,Atlas Migration,On Hold,3,Toronto,Japan,445,nice to have,2,Backend,APAC,120,Dennis Ritchie,ready to ship,358256,2020
+45,Ava Chen,Sales Ops,52,14,Nova Dashboard,Done,4,San Jose,Ireland,323,needs review,3,Frontend,APAC,21,Alan Turing,follow up soon,586181,2024
+46,Ethan Cole,Customer Support,55,48,Harbor Sync,Done,3,Osaka,Canada,292,needs review,10,Growth,EMEA,242,Alan Turing,needs more data,222275,2022
+47,Liam Novak,Product Design,37,22,Nova Dashboard,In Progress,1,Osaka,Portugal,353,nice to have,5,Backend,North America,73,Linus Torvalds,scope unclear,738135,2025
+48,Liam Novak,Customer Support,38,100,Quartz Pipeline,Done,1,Lisbon,Japan,77,tech debt,3,Backend,EMEA,42,Katherine Johnson,waiting on vendor,786339,2022
+49,Lucas Wang,Data Science,51,88,Falcon Rollout,Done,3,Oslo,Portugal,42,needs review,7,Growth,APAC,154,Katherine Johnson,follow up soon,96763,2021
+50,Ethan Cole,Engineering,39,73,Atlas Migration,In Progress,4,Oslo,Canada,93,internal tool,8,Backend,LATAM,89,Dennis Ritchie,scope unclear,337653,2019

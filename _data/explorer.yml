@@ -1,0 +1,64 @@
+# Data page configuration (read by assets/js/explorer.js).
+
+# Max table rows put in the page at once (charts always use all filtered rows).
+table_limit: 500
+
+# String columns with at most this many distinct values get a dropdown filter;
+# others get a text search. Numeric columns get a min–max range.
+max_dropdown: 30
+
+# Optional per-column override of the filter type: range | select | text | none
+filters:
+  id: none
+  name: text
+  revenue: range
+
+# Charts, recomputed from the filtered rows. A chart whose columns are missing
+# from the current file is skipped.
+#   hist:    numeric column → histogram           (bins: number of bins)
+#   count:   rows per value of a column            (top: N, order: count | value)
+#   grouped: rows per value of `column`, split by `by` (grouped bars)
+#   compare: top values of two columns side by side (columns: [a, b], top: N)
+charts:
+  - type: hist
+    column: age
+    title: Age distribution
+    bins: 10
+  - type: count
+    column: department
+    title: Rows by department
+  - type: count
+    column: rating
+    title: Rating distribution
+    order: value
+  - type: grouped
+    column: status
+    by: region
+    title: Status by region
+  - type: compare
+    columns: [city, country]
+    title: Top cities vs. countries
+    top: 8
+
+# --- Census examples (uncomment / adapt when the real files are in place) ---
+#  - type: hist
+#    column: age
+#    title: Age distribution
+#    bins: 20
+#  - type: count
+#    column: religion
+#    title: Counts by religion
+#  - type: count
+#    column: family_role
+#    title: Counts by family role
+#  - type: grouped
+#    column: literacy
+#    by: gender
+#    title: Literacy by gender
+#  - type: compare
+#    columns: [birth_gubernia, residence_gubernia]
+#    title: Top birth vs. residence gubernias
+#    top: 10
+#  - type: count
+#    column: migration_type
+#    title: Migration type

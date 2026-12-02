@@ -1,0 +1,13 @@
+<h2>Datasets &amp; downloads</h2>
+<p>Each file is available as a whole download. You can also
+  <a href="{{ '/data.html' | relative_url }}">explore it in the browser</a>.</p>
+<ul class="dataset-list">
+{%- for d in site.data.datasets %}
+  <li>
+    <a href="{{ d.file | relative_url }}" download><strong>{{ d.label }}</strong></a>
+    <span class="meta">({{ d.format }}, {{ d.size }})</span> —
+    {{ d.description }}
+    · <a href="{{ '/data.html' | relative_url }}#{{ d.id }}">explore</a>
+  </li>
+{%- endfor %}
+</ul>

@@ -1,0 +1,29 @@
+---
+layout: default
+title: Explore data
+---
+<h2>Explore data</h2>
+<p class="meta">Pick a file, sort by clicking a column header, filter with the boxes under
+  the headers. Charts follow the filters.</p>
+
+<div class="tabs" id="tabs"></div>
+<p class="meta" id="download"></p>
+
+<div class="chart-grid" id="charts"></div>
+
+<div class="table-wrap">
+  <table id="grid">
+    <thead>
+      <tr id="header-row"></tr>
+      <tr class="filter-row" id="filter-row"></tr>
+    </thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+<div class="meta" id="meta"></div>
+
+<script type="application/json" id="explorer-config">
+{"base": {{ site.baseurl | jsonify }}, "datasets": {{ site.data.datasets | jsonify }}, "explorer": {{ site.data.explorer | jsonify }}}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="{{ '/assets/js/explorer.js' | relative_url }}"></script>

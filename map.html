@@ -1,0 +1,19 @@
+---
+layout: default
+title: Map
+# One iframe per entry. To publish a kepler.gl export, put the HTML file in
+# /maps/ and point `src` at it (or replace maps/placeholder.html).
+maps:
+  - title: Project region
+    src: /maps/placeholder.html
+---
+<h2>Map</h2>
+<p class="meta">Data maps are coming soon. For now this is a plain base map of the project region.</p>
+
+{% for m in page.maps %}
+<section class="map-card">
+  <h3>{{ m.title }}</h3>
+  <iframe class="map-frame" src="{{ m.src | relative_url }}" title="{{ m.title }}" loading="lazy"></iframe>
+  <p class="meta"><a href="{{ m.src | relative_url }}" target="_blank" rel="noopener">Open full screen ↗</a></p>
+</section>
+{% endfor %}

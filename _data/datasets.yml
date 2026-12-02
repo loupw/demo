@@ -1,0 +1,22 @@
+# One entry per downloadable file. Also drives the tabs on the Data page.
+# id: used in the URL (data.html#raw); file: path from the site root.
+- id: raw
+  label: Raw
+  file: /datasets/data.csv
+  format: CSV
+  size: 8 KB
+  description: Transcription as entered by volunteers, without corrections. (Demo file.)
+
+- id: cleaned
+  label: Cleaned
+  file: /datasets/data.csv
+  format: CSV
+  size: 8 KB
+  description: Normalised spellings, standardised place names and coded categories. (Demo file — same as raw for now.)
+
+# - id: english
+#   label: English
+#   file: /datasets/data_en.csv
+#   format: CSV
+#   size: ?
+#   description: The cleaned dataset with values translated to English.

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive CSV table — demos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page">
+      <h1>Interactive CSV table</h1>
+      <p>A dummy dataset (<a href="data.csv">data.csv</a> — 20 columns × 50 rows) rendered as
+         a sortable, filterable table. Two implementations, identical look &amp; behavior.</p>
+    </header>
+
+    <div class="cards">
+      <a class="card" href="table-vanilla.html">
+        <h2>Pure HTML / JS</h2>
+        <p>No dependencies. Hand-rolled CSV parser and DOM rendering.</p>
+      </a>
+      <a class="card" href="table-d3.html">
+        <h2>D3</h2>
+        <p>Same table built with D3 v7 data-joins (<code>d3.csv</code>, <code>.join()</code>).</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
